@@ -15,6 +15,10 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
 # Setup templates directory
 templates = Jinja2Templates(directory="templates")
 
